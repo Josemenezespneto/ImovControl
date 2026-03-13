@@ -1,7 +1,17 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using ImovControl.Data;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+
+//Database
+var connectionString = builder.Configuration.GetConnectionString("ConnectionPostgres");
+
+builder.Services.AddDbContext<DatabaseContext>(options => options.UseNpgsql(connectionString));
+
 
 var app = builder.Build();
 
